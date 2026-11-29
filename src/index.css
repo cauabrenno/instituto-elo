@@ -1,0 +1,114 @@
+@import 'tailwindcss';
+
+/* Paleta institucional do Instituto Elo. */
+@theme {
+  --font-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --color-primary: #176b73;
+  --color-primary-hover: #12575e;
+  --color-primary-soft: #e8f3f2;
+  --color-brand: #17454e;
+  --color-sidebar: #183940;
+
+  --color-ink: #20333b;
+  --color-muted: #62737b;
+  --color-icon: #4b626b;
+  --color-placeholder: #8a9aa1;
+  --color-line: #dfe7e9;
+  --color-line-strong: #b5c5ca;
+  --color-page: #f3f6f6;
+  --color-subtle: #f7f9f9;
+
+  --color-success: #28734d;
+  --color-success-soft: #e5f2e9;
+  --color-danger: #b83f42;
+  --color-danger-soft: #fbeaec;
+  --color-warning: #9a621e;
+  --color-warning-soft: #fbf0dd;
+  --color-purple: #756086;
+  --color-purple-soft: #f0ebf4;
+  --color-neutral-soft: #edf1f2;
+
+  --color-chart-blue: #176b73;
+  --color-chart-purple: #7d7294;
+  --color-chart-green: #65a28c;
+  --color-chart-orange: #c4984b;
+  --color-chart-gray: #c3cfd3;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-page font-sans text-[14px] text-ink;
+  }
+
+  ::placeholder {
+    color: var(--color-placeholder);
+    opacity: 1;
+  }
+
+  /* Ícone do calendário em campos de data com a cor do sistema */
+  input[type='date']::-webkit-calendar-picker-indicator,
+  input[type='time']::-webkit-calendar-picker-indicator {
+    opacity: 0.55;
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+/* Animações usadas pelos menus e janelas (Radix) */
+@keyframes surgir {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animar-surgir {
+  animation: surgir 140ms ease-out;
+}
+
+.animar-aparecer {
+  animation: aparecer 140ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animar-surgir,
+  .animar-aparecer {
+    animation: none;
+  }
+}
+
+/* Prévia de documentos Word, com estilos restritos ao visualizador. */
+.documento-word { font-size: 1rem; line-height: 1.7; overflow-wrap: anywhere; }
+.documento-word p, .documento-word ul, .documento-word ol, .documento-word blockquote { margin-bottom: 1em; }
+.documento-word h1, .documento-word h2, .documento-word h3, .documento-word h4 { margin: 1em 0 0.5em; font-weight: 600; line-height: 1.3; }
+.documento-word h1 { font-size: 1.75rem; }
+.documento-word h2 { font-size: 1.4rem; }
+.documento-word h3 { font-size: 1.15rem; }
+.documento-word ul { list-style: disc; padding-left: 1.5em; }
+.documento-word ol { list-style: decimal; padding-left: 1.5em; }
+.documento-word table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+.documento-word td, .documento-word th { border: 1px solid var(--color-line); padding: 0.5em; }
+.documento-word blockquote { border-left: 3px solid var(--color-line-strong); padding-left: 1em; color: var(--color-muted); }
