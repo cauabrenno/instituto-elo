@@ -87,7 +87,6 @@ export default function Login() {
 
                 {demonstracao && <div className="mt-5 rounded-lg border border-line bg-subtle p-4 text-[13px]">
                   <p className="font-semibold text-brand">Demonstração para avaliação</p>
-                  <p className="mt-1 text-muted">Dados fictícios. As alterações podem ser descartadas após reinícios.</p>
                   <p className="mt-3 text-ink">Usuário: <strong>{demonstracao.login}</strong><br />Senha: <strong>{demonstracao.senha}</strong></p>
                   <Botao type="button" variante="secundario" tamanho="sm" className="mt-3" onClick={() => { setValue('login', demonstracao.login, { shouldValidate: true }); setValue('senha', demonstracao.senha, { shouldValidate: true }); setErroGeral(''); }}>Preencher acesso de demonstração</Botao>
                 </div>}
