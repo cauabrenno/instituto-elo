@@ -2,6 +2,7 @@
 import express, { Router, type NextFunction, type Request, type Response } from 'express';
 import { z } from 'zod';
 import { autenticar, criarPrimeiroAdministrador, entrar, precisaPrimeiroAcesso, usuarioDe } from '../auth.ts';
+import { ACESSO_DEMONSTRACAO, demonstracaoDisponivel } from '../demonstracao.ts';
 import { carregarDados } from '../consultas.ts';
 import { ErroHttp, validar } from '../util.ts';
 import { administracao } from './administracao.ts';
@@ -35,7 +36,7 @@ api.post('/auth/entrar', async (req, res) => {
 
 /** A tela de login usa para saber se ainda falta cadastrar o primeiro administrador. */
 api.get('/auth/situacao', (_req, res) => {
-  res.json({ primeiroAcesso: precisaPrimeiroAcesso() });
+  res.json({ primeiroAcesso: precisaPrimeiroAcesso(), ...(demonstracaoDisponivel() && { demonstracao: ACESSO_DEMONSTRACAO }) });
 });
 
 api.post('/auth/primeiro-acesso', async (req, res) => {

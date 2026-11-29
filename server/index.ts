@@ -1,9 +1,11 @@
 // Liga o servidor do SESFA.
 import { app } from './app.ts';
 import { criarPerfisPadrao } from './perfis.ts';
+import { criarDadosDemonstracao } from './demonstracao.ts';
 
-if (criarPerfisPadrao()) {
-  console.log('Banco novo: perfis de acesso criados. Abra o sistema para cadastrar o administrador.');
+criarPerfisPadrao();
+if (await criarDadosDemonstracao()) {
+  console.log('Ambiente de demonstração preenchido com dados fictícios.');
 }
 
 // Em hospedagens, PORT é definida pela plataforma; localmente, usamos 3333.

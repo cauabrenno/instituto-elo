@@ -26,10 +26,12 @@ export default function Login() {
   const usuario = useUsuarioAtual();
   const [verSenha, setVerSenha] = useState(false);
   const [erroGeral, setErroGeral] = useState('');
+  const [demonstracao, setDemonstracao] = useState<{ login: string; senha: string } | null>(null);
   // Banco sem nenhum usuário: mostra o cadastro do administrador no lugar do login.
   const [primeiroAcesso, setPrimeiroAcesso] = useState(false);
   const {
     register,
+    setValue,
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm<DadosLogin>({
@@ -38,8 +40,8 @@ export default function Login() {
   });
 
   useEffect(() => {
-    chamarApi<{ primeiroAcesso: boolean }>('/auth/situacao')
-      .then((r) => setPrimeiroAcesso(r.primeiroAcesso))
+    chamarApi<{ primeiroAcesso: boolean; demonstracao?: { login: string; senha: string } }>('/auth/situacao')
+      .then((r) => { setPrimeiroAcesso(r.primeiroAcesso); setDemonstracao(r.demonstracao ?? null); })
       .catch((erro) => setErroGeral(mensagemDoErro(erro)));
   }, []);
 
@@ -83,6 +85,12 @@ export default function Login() {
                 <h2 className="text-[22px] font-bold tracking-tight text-ink">Bem-vindo(a) ao Instituto Elo</h2>
                 <p className="mt-1 text-[14px] text-muted">Entre com suas credenciais para acessar o sistema.</p>
 
+                {demonstracao && <div className="mt-5 rounded-lg border border-line bg-subtle p-4 text-[13px]">
+                  <p className="font-semibold text-brand">Demonstração para avaliação</p>
+                  <p className="mt-1 text-muted">Dados fictícios. As alterações podem ser descartadas após reinícios.</p>
+                  <p className="mt-3 text-ink">Usuário: <strong>{demonstracao.login}</strong><br />Senha: <strong>{demonstracao.senha}</strong></p>
+                  <Botao type="button" variante="secundario" tamanho="sm" className="mt-3" onClick={() => { setValue('login', demonstracao.login, { shouldValidate: true }); setValue('senha', demonstracao.senha, { shouldValidate: true }); setErroGeral(''); }}>Preencher acesso de demonstração</Botao>
+                </div>}
                 <form onSubmit={handleSubmit(entrar)} noValidate className="mt-7 space-y-5">
                   {erroGeral && (
                     <p role="alert" className="rounded-lg bg-danger-soft px-3.5 py-2.5 text-[13.5px] text-danger">

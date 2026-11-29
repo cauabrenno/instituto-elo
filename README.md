@@ -20,9 +20,18 @@ npm run dev
 
 Depois abra <http://localhost:5173>. O `npm run dev` liga duas coisas ao mesmo tempo: a API (porta 3333) e as telas (porta 5173), que repassam as chamadas `/api` para a API.
 
+## Demonstração para avaliação
+
+Por padrão, o sistema cria dados fictícios quando encontra o banco vazio: 6 membros, 4 grupos, 4 demandas com tarefas, 3 comunicados, notificações, um relatório e um PDF que pode ser visualizado. As datas são ajustadas ao mês atual. Após a perda do disco temporário da hospedagem, esses exemplos são recriados na próxima inicialização.
+
+- Usuário: `demo@institutoelo.example`
+- Senha: `DemoElo2026!`
+
+A tela de login informa que é uma demonstração e permite preencher esse acesso. Cadastros existentes não são apagados ou sobrescritos. Para iniciar um sistema vazio, configure `SESFA_DEMO=0` no ambiente. A demonstração não substitui armazenamento persistente: alterações feitas por visitantes podem ser perdidas quando a hospedagem reiniciar.
+
 ## Primeiro acesso
 
-Na primeira vez que a API roda, ela cria o banco em `server/dados/sesfa.db` **vazio**: só com os quatro perfis de acesso (Administrador, Coordenador, Operador e Consulta). Membros, grupos, demandas, comunicados e documentos são todos cadastrados pelas telas.
+Com `SESFA_DEMO=0`, na primeira vez que a API roda, ela cria o banco em `server/dados/sesfa.db` **vazio**: só com os quatro perfis de acesso (Administrador, Coordenador, Operador e Consulta). Membros, grupos, demandas, comunicados e documentos são todos cadastrados pelas telas.
 
 Com o banco sem nenhum usuário, a tela de login vira **Primeiro acesso**: quem abrir o sistema primeiro cadastra a conta do administrador (nome, e-mail e senha). Depois disso, o administrador cria as contas das outras pessoas em **Administração › Usuários**, cada uma com a própria senha inicial. As permissões de cada perfil podem ser ajustadas em **Administração › Perfis e permissões**.
 
